@@ -1,0 +1,71 @@
+a:2:{s:7:"expires";i:1795774067;s:5:"value";a:14:{s:5:"stats";a:10:{s:8:"penduduk";i:0;s:2:"kk";i:0;s:4:"laki";i:0;s:9:"perempuan";i:0;s:5:"dusun";i:0;s:2:"rw";i:0;s:2:"rt";i:0;s:9:"perangkat";i:4;s:6:"berita";i:1;s:7:"layanan";i:13;}s:8:"featured";a:1:{i:0;a:20:{s:2:"id";i:1;s:5:"title";s:42:"Selamat Datang di Website Resmi Desa Sambi";s:4:"slug";s:42:"selamat-datang-di-website-resmi-desa-sambi";s:11:"category_id";i:1;s:7:"excerpt";s:77:"Website resmi Desa Sambi kini hadir sebagai pusat informasi dan layanan desa.";s:7:"content";s:307:"<p>Selamat datang di website resmi Desa Sambi. Melalui website ini masyarakat dapat memperoleh informasi kegiatan desa, mengajukan layanan surat secara online, serta menyampaikan aspirasi dan pengaduan.</p><p><em>Ini adalah berita contoh. Silakan ubah atau hapus melalui menu Berita di panel admin.</em></p>";s:9:"thumbnail";N;s:10:"meta_title";N;s:16:"meta_description";N;s:6:"status";s:9:"published";s:12:"published_at";s:19:"2026-11-27 15:29:23";s:5:"views";i:0;s:11:"is_featured";i:1;s:14:"allow_comments";i:1;s:10:"created_by";i:1;s:10:"updated_by";N;s:10:"created_at";s:19:"2026-11-27 15:29:23";s:10:"updated_at";s:19:"2026-11-27 15:29:23";s:10:"deleted_at";N;s:8:"category";s:12:"Pemerintahan";}}s:10:"latestNews";a:1:{i:0;a:20:{s:2:"id";i:1;s:5:"title";s:42:"Selamat Datang di Website Resmi Desa Sambi";s:4:"slug";s:42:"selamat-datang-di-website-resmi-desa-sambi";s:11:"category_id";i:1;s:7:"excerpt";s:77:"Website resmi Desa Sambi kini hadir sebagai pusat informasi dan layanan desa.";s:7:"content";s:307:"<p>Selamat datang di website resmi Desa Sambi. Melalui website ini masyarakat dapat memperoleh informasi kegiatan desa, mengajukan layanan surat secara online, serta menyampaikan aspirasi dan pengaduan.</p><p><em>Ini adalah berita contoh. Silakan ubah atau hapus melalui menu Berita di panel admin.</em></p>";s:9:"thumbnail";N;s:10:"meta_title";N;s:16:"meta_description";N;s:6:"status";s:9:"published";s:12:"published_at";s:19:"2026-11-27 15:29:23";s:5:"views";i:0;s:11:"is_featured";i:1;s:14:"allow_comments";i:1;s:10:"created_by";i:1;s:10:"updated_by";N;s:10:"created_at";s:19:"2026-11-27 15:29:23";s:10:"updated_at";s:19:"2026-11-27 15:29:23";s:10:"deleted_at";N;s:8:"category";s:12:"Pemerintahan";}}s:13:"announcements";a:1:{i:0;a:13:{s:2:"id";i:1;s:5:"title";s:42:"Website Resmi Desa Sambi Telah Diluncurkan";s:7:"content";s:89:"<p>Pengumuman contoh. Silakan ubah atau hapus melalui menu Pengumuman di panel admin.</p>";s:10:"attachment";N;s:12:"is_important";i:0;s:9:"is_active";i:1;s:10:"start_date";s:10:"2026-11-27";s:8:"end_date";N;s:10:"created_by";i:1;s:10:"updated_by";N;s:10:"created_at";s:19:"2026-11-27 15:29:23";s:10:"updated_at";s:19:"2026-11-27 15:29:23";s:10:"deleted_at";N;}}s:7:"agendas";a:0:{}s:9:"galleries";a:0:{}s:7:"banners";a:0:{}s:9:"officials";a:3:{i:0;a:15:{s:2:"id";i:1;s:4:"nama";s:6:"Kresna";s:7:"jabatan";s:11:"Kepala Desa";s:8:"kategori";s:10:"pemerintah";s:4:"foto";N;s:10:"pendidikan";N;s:12:"masa_jabatan";N;s:6:"kontak";N;s:5:"tugas";N;s:10:"sort_order";i:1;s:9:"is_active";i:1;s:12:"show_on_home";i:1;s:10:"created_at";s:19:"2026-11-27 15:29:23";s:10:"updated_at";s:19:"2026-11-27 15:29:23";s:10:"deleted_at";N;}i:1;a:15:{s:2:"id";i:2;s:4:"nama";s:20:"Nama Sekretaris Desa";s:7:"jabatan";s:15:"Sekretaris Desa";s:8:"kategori";s:10:"pemerintah";s:4:"foto";N;s:10:"pendidikan";N;s:12:"masa_jabatan";N;s:6:"kontak";N;s:5:"tugas";N;s:10:"sort_order";i:2;s:9:"is_active";i:1;s:12:"show_on_home";i:1;s:10:"created_at";s:19:"2026-11-27 15:29:23";s:10:"updated_at";s:19:"2026-11-27 15:29:23";s:10:"deleted_at";N;}i:2;a:15:{s:2:"id";i:3;s:4:"nama";s:18:"Nama Kaur Keuangan";s:7:"jabatan";s:13:"Kaur Keuangan";s:8:"kategori";s:10:"pemerintah";s:4:"foto";N;s:10:"pendidikan";N;s:12:"masa_jabatan";N;s:6:"kontak";N;s:5:"tugas";N;s:10:"sort_order";i:3;s:9:"is_active";i:1;s:12:"show_on_home";i:1;s:10:"created_at";s:19:"2026-11-27 15:29:23";s:10:"updated_at";s:19:"2026-11-27 15:29:23";s:10:"deleted_at";N;}}s:10:"potentials";a:0:{}s:4:"umkm";a:0:{}s:8:"services";a:8:{i:0;a:14:{s:2:"id";i:1;s:4:"name";s:25:"Surat Keterangan Domisili";s:4:"slug";s:25:"surat-keterangan-domisili";s:11:"description";s:90:"<p>Surat keterangan yang menyatakan bahwa seseorang benar berdomisili di wilayah desa.</p>";s:12:"requirements";s:46:"Fotokopi KTP
+Fotokopi KK
+Surat pengantar RT/RW";s:4:"flow";s:147:"Ajukan permohonan online atau datang ke kantor desa
+Verifikasi berkas oleh petugas
+Penandatanganan oleh kepala desa
+Surat selesai dan dapat diambil";s:8:"duration";s:12:"1 hari kerja";s:3:"fee";s:6:"Gratis";s:8:"template";s:285:"SURAT KETERANGAN DOMISILI
+
+Yang bertanda tangan di bawah ini Kepala Desa, menerangkan bahwa:
+
+Nama : {nama}
+NIK : {nik}
+Alamat : {alamat}
+
+Adalah benar warga yang berdomisili di wilayah kami. Surat ini dibuat untuk keperluan: {keperluan}.
+
+Nomor Surat: {nomor_surat}
+Tanggal: {tanggal}";s:9:"is_active";i:1;s:10:"created_by";N;s:10:"created_at";s:19:"2026-07-08 22:07:33";s:10:"updated_at";s:19:"2026-07-08 22:07:33";s:10:"deleted_at";N;}i:1;a:14:{s:2:"id";i:2;s:4:"name";s:22:"Surat Keterangan Usaha";s:4:"slug";s:22:"surat-keterangan-usaha";s:11:"description";s:97:"<p>Surat keterangan bagi warga yang memiliki usaha untuk keperluan permodalan atau perizinan.</p>";s:12:"requirements";s:64:"Fotokopi KTP
+Fotokopi KK
+Surat pengantar RT/RW
+Foto tempat usaha";s:4:"flow";s:77:"Ajukan permohonan
+Verifikasi dan survei singkat
+Penandatanganan
+Surat selesai";s:8:"duration";s:14:"1-2 hari kerja";s:3:"fee";s:6:"Gratis";s:8:"template";s:246:"SURAT KETERANGAN USAHA
+
+Yang bertanda tangan di bawah ini Kepala Desa, menerangkan bahwa:
+
+Nama : {nama}
+NIK : {nik}
+Alamat : {alamat}
+
+Adalah benar memiliki usaha sebagaimana keperluan: {keperluan}.
+
+Nomor Surat: {nomor_surat}
+Tanggal: {tanggal}";s:9:"is_active";i:1;s:10:"created_by";N;s:10:"created_at";s:19:"2026-07-08 22:07:33";s:10:"updated_at";s:19:"2026-07-08 22:07:33";s:10:"deleted_at";N;}i:2;a:14:{s:2:"id";i:3;s:4:"name";s:19:"Surat Pengantar KTP";s:4:"slug";s:19:"surat-pengantar-ktp";s:11:"description";s:72:"<p>Surat pengantar untuk pembuatan atau perpanjangan KTP elektronik.</p>";s:12:"requirements";s:33:"Fotokopi KK
+Surat pengantar RT/RW";s:4:"flow";s:60:"Ajukan permohonan
+Verifikasi data kependudukan
+Surat selesai";s:8:"duration";s:12:"1 hari kerja";s:3:"fee";s:6:"Gratis";s:8:"template";N;s:9:"is_active";i:1;s:10:"created_by";N;s:10:"created_at";s:19:"2026-07-08 22:07:33";s:10:"updated_at";s:19:"2026-07-08 22:07:33";s:10:"deleted_at";N;}i:3;a:14:{s:2:"id";i:4;s:4:"name";s:18:"Surat Pengantar KK";s:4:"slug";s:18:"surat-pengantar-kk";s:11:"description";s:63:"<p>Surat pengantar pembuatan atau perubahan Kartu Keluarga.</p>";s:12:"requirements";s:85:"Fotokopi KTP
+KK lama (jika perubahan)
+Surat pengantar RT/RW
+Buku nikah (jika KK baru)";s:4:"flow";s:47:"Ajukan permohonan
+Verifikasi data
+Surat selesai";s:8:"duration";s:12:"1 hari kerja";s:3:"fee";s:6:"Gratis";s:8:"template";N;s:9:"is_active";i:1;s:10:"created_by";N;s:10:"created_at";s:19:"2026-07-08 22:07:33";s:10:"updated_at";s:19:"2026-07-08 22:07:33";s:10:"deleted_at";N;}i:4;a:14:{s:2:"id";i:5;s:4:"name";s:28:"Surat Keterangan Tidak Mampu";s:4:"slug";s:28:"surat-keterangan-tidak-mampu";s:11:"description";s:97:"<p>Surat keterangan untuk keperluan beasiswa, keringanan biaya kesehatan, dan bantuan sosial.</p>";s:12:"requirements";s:46:"Fotokopi KTP
+Fotokopi KK
+Surat pengantar RT/RW";s:4:"flow";s:79:"Ajukan permohonan
+Verifikasi kondisi oleh petugas
+Penandatanganan
+Surat selesai";s:8:"duration";s:14:"1-2 hari kerja";s:3:"fee";s:6:"Gratis";s:8:"template";s:293:"SURAT KETERANGAN TIDAK MAMPU
+
+Yang bertanda tangan di bawah ini Kepala Desa, menerangkan bahwa:
+
+Nama : {nama}
+NIK : {nik}
+Alamat : {alamat}
+
+Adalah benar warga kami yang tergolong keluarga kurang mampu. Surat dibuat untuk keperluan: {keperluan}.
+
+Nomor Surat: {nomor_surat}
+Tanggal: {tanggal}";s:9:"is_active";i:1;s:10:"created_by";N;s:10:"created_at";s:19:"2026-07-08 22:07:33";s:10:"updated_at";s:19:"2026-07-08 22:07:33";s:10:"deleted_at";N;}i:5;a:14:{s:2:"id";i:6;s:4:"name";s:26:"Surat Keterangan Kelahiran";s:4:"slug";s:26:"surat-keterangan-kelahiran";s:11:"description";s:74:"<p>Surat keterangan kelahiran sebagai dasar pengurusan akta kelahiran.</p>";s:12:"requirements";s:91:"Surat keterangan lahir dari bidan/RS
+Fotokopi KTP orang tua
+Fotokopi KK
+Fotokopi buku nikah";s:4:"flow";s:49:"Ajukan permohonan
+Verifikasi berkas
+Surat selesai";s:8:"duration";s:12:"1 hari kerja";s:3:"fee";s:6:"Gratis";s:8:"template";N;s:9:"is_active";i:1;s:10:"created_by";N;s:10:"created_at";s:19:"2026-07-08 22:07:33";s:10:"updated_at";s:19:"2026-07-08 22:07:33";s:10:"deleted_at";N;}i:6;a:14:{s:2:"id";i:7;s:4:"name";s:25:"Surat Keterangan Kematian";s:4:"slug";s:25:"surat-keterangan-kematian";s:11:"description";s:89:"<p>Surat keterangan kematian untuk pengurusan akta kematian dan administrasi lainnya.</p>";s:12:"requirements";s:78:"Surat keterangan dari RS/pernyataan keluarga
+Fotokopi KTP almarhum
+Fotokopi KK";s:4:"flow";s:42:"Ajukan permohonan
+Verifikasi
+Surat selesai";s:8:"duration";s:12:"1 hari kerja";s:3:"fee";s:6:"Gratis";s:8:"template";N;s:9:"is_active";i:1;s:10:"created_by";N;s:10:"created_at";s:19:"2026-07-08 22:07:33";s:10:"updated_at";s:19:"2026-07-08 22:07:33";s:10:"deleted_at";N;}i:7;a:14:{s:2:"id";i:8;s:4:"name";s:23:"Surat Keterangan Pindah";s:4:"slug";s:23:"surat-keterangan-pindah";s:11:"description";s:59:"<p>Surat pengantar pindah domisili keluar wilayah desa.</p>";s:12:"requirements";s:46:"Fotokopi KTP
+Fotokopi KK
+Surat pengantar RT/RW";s:4:"flow";s:42:"Ajukan permohonan
+Verifikasi
+Surat selesai";s:8:"duration";s:12:"1 hari kerja";s:3:"fee";s:6:"Gratis";s:8:"template";N;s:9:"is_active";i:1;s:10:"created_by";N;s:10:"created_at";s:19:"2026-07-08 22:07:33";s:10:"updated_at";s:19:"2026-07-08 22:07:33";s:10:"deleted_at";N;}}s:15:"transparansiIdm";N;s:18:"transparansiBansos";a:2:{s:8:"programs";i:0;s:10:"recipients";i:0;}s:20:"transparansiStunting";a:2:{s:5:"total";i:0;s:8:"stunting";N;}}}
