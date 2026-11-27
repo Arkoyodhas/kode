@@ -83,6 +83,10 @@ class PermohonanController extends Controller {
                 'tte_signed' => ($_POST['tte_applied'] ?? '') === '1' ? 1 : 0,
             ];
         }
+        if (!$token && $status === 'selesai' && $mode === 'wa' && $r['status'] !== 'selesai' && LetterDelivery::isAvailable($r)) {
+            $token = LetterDelivery::newToken();
+            $data += ['letter_token_hash' => LetterDelivery::hash($token), 'letter_sent_at' => date('Y-m-d H:i:s')];
+        }
         db_update('service_requests', $data, 'id = ?', [$r['id']]);
         $fresh = $this->find($r['id']);
 

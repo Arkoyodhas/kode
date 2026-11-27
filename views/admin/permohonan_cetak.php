@@ -30,7 +30,7 @@ body{font-family:'Times New Roman',serif;font-size:13pt;max-width:800px;margin:3
     <small><?= e(setting('address')) ?> · Telp: <?= e(setting('phone')) ?> · Email: <?= e(setting('email')) ?></small>
   </div>
 </div>
-<div class="isi"><?= nl2br(e($isi)) ?></div>
+<div class="isi"><?= e($isi) ?></div>
 <?php if (!empty($tte)): ?>
 <div class="tte" data-testid="cetak-tte">
   <?php if (setting('tte_stamp_image')): ?><img class="stamp" src="<?= e(upload_url(setting('tte_stamp_image'))) ?>" alt="Cap"><?php endif; ?>

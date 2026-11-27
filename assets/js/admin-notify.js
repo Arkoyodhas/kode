@@ -99,8 +99,7 @@
         if (!fresh.length) return;
         var played = chime();
         fresh.forEach(function (it) { toast(it, !played && !muted); });
-        unread += fresh.length;
-        if (away()) startRing();
+        if (away()) { unread += fresh.length; startRing(); }
         window.dispatchEvent(new CustomEvent('desa:notif', { detail: fresh }));
       })
       .then(function () { setTimeout(poll, POLL); })

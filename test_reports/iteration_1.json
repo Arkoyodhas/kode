@@ -1,0 +1,40 @@
+{
+  "summary": "Tested the PHP village admin end to end: admin login with no face popup, grouped sidebar with search, '/' shortcut and Enter-to-navigate, 46 admin pages (smoke + visual), the letter delivery flow (WA mode upload with client-side TTE stamp, a link shown only once, the wa.me manual button, logged-out download as a PDF attachment, random token 404, resend making the old link invalid, delete file -> expired 410, verification page, WA mode without a file -> error, a bad file rejected, the cleanup CLI on expired letters, notif-only mode, and Cetak + Cap TTE), the admin notification pulse/toast/title blink/mute, and the Instagram UI and error handling with a fake token. Everything requested works. Found only small bugs and polish items.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /admin/permohonan/status/{id}", "issue": "If delivery_mode=wa, a letter file is already available, and status changes to 'selesai' without a new upload, the code goes to the else-branch and sends the notif-style WA text 'Silakan ambil surat di kantor desa'. This contradicts WA delivery. Also, tte_signed is only updated when a new file is uploaded."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "admin-notify.js unread counter", "issue": "`unread += fresh.length` also counts items that arrive while the tab is visible. It is only reset in stopRing(), which only runs on visibility/focus events. Result: one new complaint arriving while hidden made the title blink '(2) Baru dari warga' because an earlier letter toast seen while visible was still counted. Fix: only increment when away(), or reset unread when the tab is visible.", "selector": "document.title", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Global buttons", "issues": ["btn-primary has white text on #00B589, contrast 2.63:1, below WCAG AA 4.5:1. Consider a darker green (e.g. #00866a) for the filled primary button."]},
+      {"screen": "Cetak surat print page (/admin/permohonan/cetak/1?tte=1)", "issues": ["Very large gaps between lines in the letter body (blank lines doubled, likely nl2br plus paragraph spacing). May be pre-existing."]},
+      {"screen": "Instagram (mobile 390px)", "issues": ["The tab strip scrolls sideways and the active tab 'Buat Postingan' is partly cut off. Scroll the active tab into view."]},
+      {"screen": "Instagram page head", "issues": ["The generic [data-testid=admin-page-head] is display:none on this page (a custom head is shown instead). Cosmetic only, but the visible head has no test id."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/test_letters_notif_ig.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Fix the admin-notify.js unread counter so it only counts items that arrive while the tab is hidden.",
+    "PermohonanController::status: when mode=wa and a file already exists, do not send the 'ambil di kantor' text. Send or resend the link instead, or show a neutral message.",
+    "Optional: darken the primary button green for contrast; tighten line spacing on the print page; scroll the active Instagram tab into view on mobile."
+  ],
+  "critical_code_review_comments": [
+    "LetterDelivery: good design. Random 40-hex filename, sha256 token hash, 48-hex token regex, magic-byte MIME check, .htaccess deny, private no-store headers, 410 on expired. The built-in PHP server would serve /storage/letters/*.pdf directly, but names are not guessable (verified 40-hex). Apache denies via .htaccess.",
+    "Resend makes a new token but keeps the original letter_expires_at, so a resent link may be valid for less than 24h. The WA message shows the correct expiry, so this is acceptable, just worth knowing.",
+    "NotifController keeps last_activity on polling (good) and returns 401 JSON without a session (verified).",
+    "Browser-tool caveat: through the public preview URL, the browser was routed via *.emergentcf.cloud and the login POST returned a plain '403 Forbidden' from the proxy/WAF, not from the app. Python requests against the same public URL worked. UI tests were run on http://localhost:3000."
+  ],
+  "updated_files": ["/app/tests/test_letters_notif_ig.py"],
+  "success_rate": {"backend": "100% (63/63 pytest)", "frontend": "~97% (all requested flows pass; 1 low-priority counter bug)"},
+  "seed_data_creation": "Created and then deleted: service_requests id=2 (TEST_Notif Warga, via the public /layanan form) and complaints id=1 (TEST-ADU-NOTIF, via SQL). news id=1 thumbnail was set temporarily to an existing gallery image to test the Instagram news preview, then reverted to NULL. ig_access_token ends empty after disconnect. Fonnte was never enabled. Request id=1 (LYN-TEST-0001) is left at status selesai/wa with a stamped file available (the main agent's seeded test request).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run `cd /app/tests && python -m pytest test_letters_notif_ig.py -p no:cacheprovider` (63 tests; it uses the public URL for HTTP and mysql -uroot for SQL setup). For Playwright use http://localhost:3000, because the public URL gets a proxy 403 on POST in the browser tool. Login captcha is 'a + b = ?' in the page text. Public layanan form fields: request-nik, request-nama, request-captcha (rate limit 5 per 10 min).",
+  "test_credentials": "arko / Admin123! (from /app/memory/test_credentials.md)"
+}

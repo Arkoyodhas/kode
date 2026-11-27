@@ -114,7 +114,7 @@ body.admin-body .table-admin .btn-sm{width:auto;min-width:32px;height:32px;paddi
 /* ---------- Tombol ---------- */
 body.admin-body .btn{border-radius:999px;font-weight:550;letter-spacing:-.005em;transition:transform .3s var(--ax-ez),background-color .2s,color .2s,box-shadow .2s,border-color .2s}
 body.admin-body .btn:active{transform:scale(.97)}
-body.admin-body .btn-primary{--bs-btn-bg:var(--ax-brand)!important;--bs-btn-border-color:var(--ax-brand)!important;--bs-btn-hover-bg:var(--ax-brand-ink)!important;--bs-btn-hover-border-color:var(--ax-brand-ink)!important;
+body.admin-body .btn-primary{--bs-btn-bg:color-mix(in srgb,var(--ax-brand) 80%,#000)!important;--bs-btn-border-color:color-mix(in srgb,var(--ax-brand) 80%,#000)!important;--bs-btn-hover-bg:var(--ax-brand-ink)!important;--bs-btn-hover-border-color:var(--ax-brand-ink)!important;
   --bs-btn-active-bg:var(--ax-brand-ink)!important;box-shadow:0 6px 16px -8px var(--ax-brand)!important}
 body.admin-body .btn-primary:hover{transform:translateY(-1px)}
 body.admin-body .btn-light,body.admin-body .btn-outline-secondary{--bs-btn-bg:rgba(0,0,0,.05);--bs-btn-border-color:transparent;--bs-btn-color:var(--ax-ink);--bs-btn-hover-bg:rgba(0,0,0,.09);--bs-btn-hover-border-color:transparent;--bs-btn-hover-color:var(--ax-ink);--bs-btn-active-bg:rgba(0,0,0,.12);--bs-btn-active-border-color:transparent}

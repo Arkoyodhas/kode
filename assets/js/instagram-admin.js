@@ -9,6 +9,9 @@
   function get(path, q) { return fetch(C.base + '/' + path + '?' + new URLSearchParams(q), { credentials: 'same-origin' }).then(function (r) { return r.json(); }); }
   function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
 
+  var activeTab = document.querySelector('.ap-tabs a.active');
+  if (activeTab) activeTab.scrollIntoView({ block: 'nearest', inline: 'center' });
+
   /* Riwayat: pantau postingan yang sedang diproses (Reels) */
   (C.pending || []).forEach(function (id) {
     var tries = 0;
