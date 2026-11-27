@@ -22,3 +22,7 @@ YANG TIDAK TERSALIN
 FITUR YANG DINONAKTIFKAN
 Tidak ada; semua fitur aktif.
 Fitur dapat diaktifkan kembali melalui config/features.php (ubah nilainya menjadi true).
+
+UPDATE DATABASE (website yang sudah berjalan)
+- Import database/update_lengkap.sql lewat phpMyAdmin ke database website.
+- Aman diulang: hanya menambah tabel/kolom/indeks yang belum ada, data lama tidak diubah.

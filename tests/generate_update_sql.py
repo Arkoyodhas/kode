@@ -58,6 +58,7 @@ with open(OUT, 'w') as f:
 -- Tidak menghapus atau mengubah data yang sudah ada.
 -- Cara pakai: phpMyAdmin -> pilih database website -> tab Import -> pilih file ini -> Go.
 -- Kompatibel MySQL 5.7+/8 dan MariaDB 10.3+.
+-- Jika import berhenti di 'ADD UNIQUE INDEX' (Duplicate entry), hapus baris ganda pada tabel itu lalu import ulang.
 -- =====================================================================
 SET NAMES utf8mb4;
 SET @OLD_FK := @@FOREIGN_KEY_CHECKS;

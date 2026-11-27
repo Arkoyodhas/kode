@@ -1,0 +1,23 @@
+{
+  "summary": "Tested /app/database/update_lengkap.sql on MariaDB 10.11 with 6 pytest tests, all passing (100%). (a) Old production dump + update: imports with no errors. Column schema (name, type, nullability, default, extra) and index schema (name, uniqueness, columns) are identical to the reference DB sambimyi_desa. Row counts for users=1, news=1 and services=13 are unchanged. site_settings went from 143 to 150 rows, i.e. exactly the 7 ig_*/tte_* keys. (b) Empty DB, run twice: schema identical to the reference. (c) Running it again on the upgraded dump DB: no errors, same schema and row counts, no duplicate setting_key values. Partial-old case (dropped service_requests.letter_file, verify_code, idx_verify_code and the instagram_posts table, then reran the file): everything restored and identical to the reference. localhost:3000/ and /admin/login return 200. Static MySQL 8 check: no utf8mb4_uca1400, Aria, PAGE_CHECKSUM, TRANSACTIONAL, json_valid CHECK, uuid(), INVISIBLE or ROW_FORMAT; all 87 tables use ENGINE=InnoDB and utf8mb4_unicode_ci. Nothing was run on a real MySQL 8 server.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "update_lengkap.sql (FK)", "issue": "Only CREATE TABLE contains the 3 FOREIGN KEY constraints. If one of those tables already exists without its FK, the FK is not added. Low risk, because the old dump already has all 3 FKs."},
+      {"endpoint": "update_lengkap.sql (UNIQUE indexes)", "issue": "ADD UNIQUE INDEX on a table that already exists will fail if production has duplicate rows (e.g. uq_visitor_device_token). The prepared statement errors and phpMyAdmin stops the import there. Could not reproduce with the dump data."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/tests/test_update_lengkap_sql.py", "/app/test_reports/pytest/update_sql.xml"],
+  "action_items": ["Optional: before shipping, note in the SQL header that a UNIQUE index failure means duplicate rows must be cleaned first."],
+  "critical_code_review_comments": [
+    "Columns added with ALTER go at the end of the table (no AFTER clause), so column order differs from the reference. Harmless for an app that uses named columns.",
+    "int(10) display widths and current_timestamp() defaults are accepted by MySQL 8.0 (display width only gives deprecation warnings)."
+  ],
+  "updated_files": ["/app/tests/test_update_lengkap_sql.py"],
+  "success_rate": {"backend": "100%", "frontend": "N/A (skipped)"},
+  "seed_data_creation": "Temporary DBs t_test_dump, t_test_empty and t_test_partial were created and dropped by the test fixture (confirmed none left). sambimyi_desa was not modified.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/tests && python -m pytest test_update_lengkap_sql.py -v -s -p no:cacheprovider -o addopts=''. It compares information_schema COLUMNS and STATISTICS against sambimyi_desa. MySQL 8 compatibility was only checked by reading the SQL; there is no MySQL 8 server here."
+}
