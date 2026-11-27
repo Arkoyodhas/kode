@@ -56,6 +56,7 @@ class CloningController extends Controller {
         'logo', 'favicon', 'og_image', 'kepala_desa_foto', 'pwa_icon_192', 'pwa_icon_512',
         'facebook', 'instagram', 'youtube', 'twitter', 'tiktok', 'home_social_items',
         'fonnte_token', 'fonnte_enabled', 'wa_admin_number', 'vapid_public', 'vapid_private',
+        'ig_access_token', 'ig_user_id', 'ig_autopost', 'tte_stamp_image', 'tte_signer_name', 'tte_signer_title',
         'wa_route_chat', 'wa_route_surat', 'wa_route_aduan', 'wa_route_kontak', 'wa_route_feedback', 'wa_route_keamanan',
         'maintenance_mode', 'maintenance_message', 'maintenance_until', 'luas_wilayah', 'sambutan',
         'pwa_description', 'jam_pelayanan', 'map_zoom',

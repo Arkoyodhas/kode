@@ -22,7 +22,9 @@ class BeritaAdminController extends Controller {
             $where[] = 'n.status = ?';
             $params[] = $_GET['status'];
         }
-        $sql = "SELECT n.*, c.name AS category
+        Instagram::ensureSchema();
+        $sql = "SELECT n.*, c.name AS category,
+                (SELECT p.status FROM instagram_posts p WHERE p.news_id=n.id ORDER BY p.id DESC LIMIT 1) AS ig_status
                 FROM news n
                 LEFT JOIN news_categories c ON c.id=n.category_id
                 WHERE " . implode(' AND ', $where) . "
@@ -226,6 +228,17 @@ class BeritaAdminController extends Controller {
             } catch (Throwable $e) {
                 flash('warning', 'Berita tersimpan, tetapi notifikasi push gagal dikirim.');
             }
+        }
+
+        try {
+            $ig = Instagram::autoPostNews($savedId);
+            if ($ig) {
+                $_SESSION['flash']['msg'] .= ($ig['status'] ?? '') === 'error'
+                    ? ' Unggah otomatis ke Instagram gagal: ' . e((string) ($ig['error'] ?? ''))
+                    : ' Berita juga dikirim otomatis ke Instagram.';
+            }
+        } catch (Throwable $e) {
+            error_log('IG autopost: ' . $e->getMessage());
         }
 
         redirect('admin/berita');

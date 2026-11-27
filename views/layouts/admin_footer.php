@@ -10,6 +10,8 @@ window.CSRF_TOKEN = <?= json_encode(csrf_token()) ?>;
 <script src="<?= asset('vendor/bootstrap/bootstrap.bundle.min.js') ?>"></script>
 <script src="<?= asset('js/app.js') ?>"></script>
 <script src="<?= asset('js/admin.js') ?>"></script>
+<script src="<?= asset('js/admin-notify.js') ?>"></script>
+<script src="<?= asset('js/admin-ui.js') ?>"></script>
 <script>
 /* Sidebar sticky: simpan posisi scroll sebelum pindah menu, lalu restore setelah halaman baru dimuat.
    Ini mencegah user harus scroll ulang dari atas setiap kali klik menu. */

@@ -46,3 +46,14 @@ Perbaiki fitur cloning website admin (gagal karena batas waktu request) dan past
 - Kotak masuk warga: Surat, Pengaduan, Pesan, Live Chat, Komentar (kartu gelap = paling mendesak), Masukan pengunjung di samping.
 - Feed gabungan "Terbaru dari warga" dengan filter, agenda gaya kalender, status musik/event, aktivitas tim, "Sekilas desa".
 - File: controllers/admin/DashboardController.php, views/admin/dashboard.php, assets/css/dashboard.css (baru). Testing agent: 100%.
+
+## Update (Nov 2026) — Surat digital via WA, TTE, notifikasi suara, Instagram, redesign admin
+- Permohonan: saat Selesai admin pilih "Kirim file lewat WhatsApp" (unggah PDF/JPG/PNG → link pribadi /layanan/unduh/{token} 24 jam, file di storage/letters privat, auto-hapus: lazy cleanup + tools/cleanup-letters.php untuk cron cPanel) atau "Hanya notifikasi selesai". Fonnte otomatis; fallback tombol wa.me + salin link (tampil sekali).
+- Cap TTE visual + QR verifikasi (/layanan/verifikasi/{kode}) ditempel ke PDF di browser (pdf-lib, qrcode-generator di assets/vendor); pengaturan penandatangan & gambar cap PNG; Cetak + Cap TTE.
+- Notifikasi suara admin: admin/notif/pulse (polling 15 dtk, tidak memperpanjang sesi) + assets/js/admin-notify.js: chime WebAudio + toast, berulang tiap 5 dtk sampai tab dibuka; tombol lonceng mute.
+- Popup dataset wajah di dashboard dihapus.
+- Instagram (core/Instagram.php, InstagramController, views/admin/instagram.php): koneksi token+IG ID, ringkasan insights 28 hari, konten + insights per media + baca/balas komentar, posting Foto/Reels, riwayat dengan polling status, posting berita manual (tombol di daftar berita) & otomatis saat terbit (toggle). Graph API v27.0.
+- Redesign admin gaya Apple: assets/css/admin-apple.css, sidebar terang dengan grup lipat + pencarian menu (/), urutan menu per fungsi, judul halaman besar otomatis, animasi masuk (assets/js/admin-ui.js).
+
+## Backlog
+- P1: Isi token Instagram asli & uji publikasi nyata; P2: TTE resmi BSrE; P2: jadwal posting Instagram.

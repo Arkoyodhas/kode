@@ -11,7 +11,7 @@
 
   /* Tandai menu aktif */
   const path = location.pathname.replace(/\/$/, '');
-  $$('.sidebar-nav a').forEach((a) => {
+  if (!$('.sidebar-nav a.active')) $$('.sidebar-nav a').forEach((a) => {
     const href = a.getAttribute('href').replace(/\/$/, '');
     if (href && (path === href || (path.startsWith(href + '/') && href.split('/').length > 2))) a.classList.add('active');
   });

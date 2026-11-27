@@ -38,6 +38,13 @@
               <?php else: ?>
               <a class="btn btn-sm btn-outline-secondary" href="<?= url('berita/' . $n['slug']) ?>" target="_blank" title="Lihat"><i class="bi bi-eye"></i></a>
               <a class="btn btn-sm btn-outline-primary" href="<?= url('admin/berita/edit/' . $n['id']) ?>"><i class="bi bi-pencil"></i></a>
+              <?php if ($n['status'] === 'published'): ?>
+              <?php if (($n['ig_status'] ?? '') === 'published'): ?>
+              <span class="btn btn-sm btn-ig is-done" title="Sudah terbit di Instagram" data-testid="berita-ig-done-<?= (int) $n['id'] ?>"><i class="bi bi-instagram"></i><i class="bi bi-check2"></i></span>
+              <?php else: ?>
+              <form class="d-inline" method="post" action="<?= url('admin/instagram/berita/' . $n['id']) ?>" data-confirm="Unggah berita ini ke Instagram sebagai postingan foto?"><?= csrf_field() ?><button class="btn btn-sm btn-ig" title="Unggah ke Instagram" data-testid="berita-ig-btn-<?= (int) $n['id'] ?>"><i class="bi bi-instagram"></i></button></form>
+              <?php endif; ?>
+              <?php endif; ?>
               <form class="d-inline" method="post" action="<?= url('admin/berita/delete/' . $n['id']) ?>" data-confirm="Pindahkan berita ke sampah?"><?= csrf_field() ?><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
               <?php endif; ?>
             </td>

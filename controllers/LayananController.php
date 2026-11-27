@@ -2,7 +2,7 @@
 
 class LayananController extends Controller {
 
-    public array $actions = ['kirim', 'cek'];
+    public array $actions = ['kirim', 'cek', 'unduh', 'verifikasi'];
 
     public function index(): void {
         $services = db_all("SELECT * FROM services WHERE deleted_at IS NULL AND is_active=1 ORDER BY name ASC");
@@ -87,5 +87,52 @@ class LayananController extends Controller {
             'metaRobots' => 'noindex, nofollow',
             'ticket' => $ticket, 'request' => $request,
         ]);
+    }
+
+    private function privateHeaders(): void {
+        header('Cache-Control: no-store, private, max-age=0');
+        header('Pragma: no-cache');
+        header('X-Robots-Tag: noindex, nofollow, noarchive');
+        header('Referrer-Policy: no-referrer');
+    }
+
+    /** Halaman & file surat pribadi — hanya dapat dibuka lewat link rahasia yang dikirim via WA. */
+    public function unduh($token = '', $part = ''): void {
+        $this->privateHeaders();
+        LetterDelivery::ensureSchema();
+        LetterDelivery::cleanup();
+        $r = LetterDelivery::findByToken((string) $token);
+        if (!$r) {
+            Security::rateLimitPersistent('letter:invalid', 30, 600);
+            http_response_code(404);
+            $this->raw('layanan/unduh', ['r' => null, 'available' => false, 'token' => '']);
+            return;
+        }
+        $available = LetterDelivery::isAvailable($r);
+        if ($part === 'file') {
+            if (!$available) { http_response_code(410); $this->raw('layanan/unduh', ['r' => $r, 'available' => false, 'token' => '']); return; }
+            $path = LetterDelivery::dir() . '/' . basename((string) $r['letter_file']);
+            $ext = pathinfo($path, PATHINFO_EXTENSION);
+            db_exec("UPDATE service_requests SET letter_downloads = letter_downloads + 1 WHERE id = ?", [(int) $r['id']]);
+            if (function_exists('session_write_close')) session_write_close();
+            while (ob_get_level() > 0) ob_end_clean();
+            header('Content-Type: ' . ($r['letter_mime'] ?: 'application/octet-stream'));
+            header('Content-Length: ' . filesize($path));
+            header('Content-Disposition: attachment; filename="Surat-' . preg_replace('/[^A-Za-z0-9-]/', '', (string) $r['ticket']) . '.' . $ext . '"');
+            header('X-Content-Type-Options: nosniff');
+            readfile($path);
+            exit;
+        }
+        $this->raw('layanan/unduh', ['r' => $r, 'available' => $available, 'token' => (string) $token]);
+    }
+
+    public function verifikasi($code = ''): void {
+        $this->privateHeaders();
+        LetterDelivery::ensureSchema();
+        $code = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', (string) $code));
+        $r = $code !== '' ? db_row("SELECT r.ticket, r.nama, r.status, r.letter_number, r.updated_at, r.tte_signed, s.name AS service_name
+            FROM service_requests r JOIN services s ON s.id=r.service_id WHERE r.verify_code = ? AND r.deleted_at IS NULL LIMIT 1", [$code]) : null;
+        if (!$r || $r['status'] !== 'selesai') { Security::rateLimitPersistent('letter:verify', 30, 600); http_response_code(404); $r = null; }
+        $this->raw('layanan/verifikasi', ['r' => $r, 'code' => $code]);
     }
 }

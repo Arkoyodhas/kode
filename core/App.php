@@ -66,6 +66,8 @@ class App {
         'hiburan' => ['EntertainmentAdminController', null],
         'sistem' => ['SistemController', null],
         'kontak-darurat' => ['SiagaController', null],
+        'instagram' => ['InstagramController', null],
+        'notif' => ['NotifController', null],
     ];
 
     /** Modul publik yang dapat dinonaktifkan melalui config/features.php. */
@@ -135,6 +137,7 @@ class App {
         'audit' => 'visitor_audit',
         'feedback' => 'feedback',
         'face-auth' => 'face_auth',
+        'instagram' => 'news',
     ];
 
     public function run(): void {
@@ -152,6 +155,7 @@ class App {
                 Maintenance::render();
                 return;
             }
+            if (mt_rand(1, 25) === 1) LetterDelivery::cleanup();
             if (($segments[0] ?? '') === 'admin') {
                 $this->dispatchAdmin(array_slice($segments, 1));
             } else {

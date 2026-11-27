@@ -37,14 +37,8 @@ class DashboardController extends Controller {
         if ($access['news']) $stats['berita'] = (int) db_val("SELECT COUNT(*) FROM news WHERE deleted_at IS NULL");
 
         $currentUser = auth_user();
+        // Popup dataset wajah tidak dimunculkan otomatis; admin dapat menambah dataset kapan saja dari menu Akun Saya.
         $needFaceSetup = false;
-        if ($currentUser && feature_enabled('face_auth')) {
-            try {
-                $needFaceSetup = !FaceAuth::hasUsableProfile((int) $currentUser['id']);
-            } catch (Throwable $e) {
-                $needFaceSetup = false;
-            }
-        }
 
         $this->adminView('dashboard', [
             'pageTitle' => 'Dashboard',
